@@ -1,0 +1,139 @@
+.dancing-cat-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.stage {
+  position: relative;
+  width: 320px;
+  height: 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spotlight {
+  position: absolute;
+  top: -40px;
+  width: 250px;
+  height: 350px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cat-wrapper {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+  cursor: pointer;
+  transition: filter 0.3s ease;
+}
+
+.cat-wrapper:hover {
+  filter: brightness(1.1);
+}
+
+.cat-svg {
+  width: 200px;
+  height: 220px;
+}
+
+.cat-tail {
+  animation: tailWag 0.4s ease-in-out infinite;
+  transform-origin: 145px 170px;
+}
+
+.paused .cat-tail {
+  animation-play-state: paused;
+}
+
+.cat-eye-left,
+.cat-eye-right {
+  animation: blink 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.cat-eye-right {
+  animation-delay: 0.1s;
+}
+
+.paused .cat-eye-left,
+.paused .cat-eye-right {
+  animation-play-state: paused;
+}
+
+.shadow {
+  position: absolute;
+  bottom: 20px;
+  width: 120px;
+  height: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  filter: blur(4px);
+  z-index: 1;
+}
+
+.music-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  bottom: 40%;
+  font-size: 1.5rem;
+  animation: floatParticle 2s ease-out infinite;
+  opacity: 0;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .dancing-cat-container {
+    padding: 1.5rem;
+  }
+
+  .stage {
+    width: 260px;
+    height: 300px;
+  }
+
+  .cat-svg {
+    width: 170px;
+    height: 187px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .dancing-cat-container {
+    padding: 1rem;
+  }
+
+  .stage {
+    width: 220px;
+    height: 260px;
+  }
+
+  .cat-svg {
+    width: 140px;
+    height: 154px;
+  }
+
+  .note {
+    font-size: 1.2rem;
+  }
+}
+
+/* Touch devices */
+@media (hover: none) {
+  .cat-wrapper:hover {
+    filter: none;
+  }
+}
